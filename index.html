@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d11" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>صدقة جارية | هاني فاروق الشماع</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0d11;
+      --bg-card: rgba(20, 24, 31, 0.88);
+      --bg-card-hover: rgba(28, 33, 43, 0.95);
+      --gold-light: #f9e29c;
+      --gold-main: #d4af37;
+      --gold-gradient: linear-gradient(135deg, #fceabb 0%, #d4af37 50%, #9b7012 100%);
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --text-main: #f5f2eb;
+      --text-muted: #b0a999;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.08), transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.035'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    .hero {
+      text-align: center;
+      padding: 36px 20px 28px;
+      background: linear-gradient(180deg, rgba(212,175,55,0.12) 0%, rgba(20,24,31,0.7) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      margin-bottom: 24px;
+    }
+
+    .hero::before {
+      content: "﷽";
+      display: block;
+      font-family: 'Amiri', serif;
+      font-size: 1.7rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 50px;
+      border: 1px solid var(--gold-main);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .deceased-name {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .hero-sub { color: var(--text-muted); max-width: 650px; margin: 0 auto 18px; font-size: 1rem; }
+
+    .date-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(11, 13, 17, 0.75);
+      border: 1px solid var(--border-gold);
+      padding: 8px 20px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+    .user-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .user-input-group { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; min-width: 260px; }
+    .saved-name {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      min-width: 260px;
+    }
+    .saved-name .my-pill {
+      min-width: 180px;
+      text-align: center;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: rgba(11, 13, 17, 0.85);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #141109;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .my-summary { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
+
+    .my-pill {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      padding: 8px 14px;
+      border-radius: 12px;
+      color: var(--gold-light);
+    }
+
+    .prayer-reminder {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .prayer-reminder h2 { color: var(--gold-light); font-size: 1.1rem; }
+    .prayer-reminder p { color: var(--text-muted); font-size: 0.88rem; }
+    .prayer-reminder-info { flex: 1; min-width: 240px; }
+    .prayer-times { margin-top: 6px; color: var(--gold-light) !important; }
+    .prayer-reminder button:disabled { opacity: 0.65; cursor: wait; }
+
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; justify-content: center; }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-gold);
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-gradient);
+      color: #141109;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .khatma-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .khatma-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-gradient);
+      border-radius: 20px;
+      transition: width 0.5s ease;
+    }
+
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .filter-pill.active { background: rgba(212, 175, 55, 0.2); color: var(--gold-light); font-weight: 700; }
+
+    .juz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .juz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: 0.25s;
+    }
+
+    .juz-card.next-open {
+      border: 2px solid var(--gold-main);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .juz-card.locked {
+      opacity: 0.52;
+      border-color: rgba(255, 255, 255, 0.1);
+      background: rgba(16, 19, 25, 0.65);
+    }
+
+    .juz-card.completed { border-color: rgba(46, 204, 113, 0.5); background: rgba(46, 204, 113, 0.06); }
+    .juz-card.booked { border-color: rgba(243, 156, 18, 0.5); background: rgba(243, 156, 18, 0.05); }
+
+    .juz-head { display: flex; justify-content: space-between; align-items: center; }
+
+    .juz-num { font-family: 'Amiri', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold-light); }
+
+    .juz-status { font-size: 0.74rem; padding: 3px 10px; border-radius: 20px; font-weight: 700; }
+    .status-available { background: rgba(212, 175, 55, 0.22); color: var(--gold-light); }
+    .status-locked { background: rgba(255, 255, 255, 0.08); color: #9aa0a6; }
+    .status-booked { background: rgba(243, 156, 18, 0.2); color: #f8c471; }
+    .status-completed { background: rgba(46, 204, 113, 0.2); color: #7dcea0; }
+
+    .juz-name-sub { font-family: 'Amiri', serif; color: var(--text-muted); font-size: 1rem; }
+    .juz-reader { font-size: 0.85rem; color: var(--text-main); min-height: 22px; }
+
+    .juz-actions { display: flex; gap: 6px; }
+    .juz-actions button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-book { background: var(--gold-gradient); color: #141109; }
+    .btn-loading {
+      cursor: wait !important;
+      opacity: 0.75;
+    }
+    .juz-actions button:disabled {
+      opacity: 0.65;
+      cursor: wait !important;
+    }
+    .btn-complete { background: #27ae60; color: #fff; }
+    .btn-cancel { background: rgba(255, 255, 255, 0.08); color: #e74c3c; }
+    .btn-locked { background: rgba(255, 255, 255, 0.06); color: #8c929a; cursor: not-allowed !important; }
+
+    .duas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+    .dua-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dua-text { font-family: 'Amiri', serif; font-size: 1.32rem; line-height: 1.9; }
+    .dua-highlight { color: var(--gold-light); font-weight: 700; }
+
+    .tasbih-wrapper {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .dhikr-select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: rgba(11, 13, 17, 0.9);
+      color: var(--gold-light);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .tasbih-circle {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(249,226,156,0.22), rgba(20,24,31,0.95));
+      border: 4px solid var(--gold-main);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tasbih-circle:active { transform: scale(0.95); }
+
+    .tasbih-count {
+      font-size: 3.4rem;
+      font-weight: 800;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1c222d;
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 999;
+      transition: transform 0.3s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .install-app-button {
+      position: fixed;
+      right: 14px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 900;
+      border: 1px solid var(--gold-light);
+      border-radius: 999px;
+      padding: 11px 16px;
+      background: var(--gold-gradient);
+      color: #141109;
+      font: 800 0.9rem 'Cairo', sans-serif;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .install-guide {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.78);
+    }
+    .install-guide.show { display: flex; }
+    .install-guide-card {
+      position: relative;
+      width: min(100%, 480px);
+      max-height: min(88vh, 760px);
+      overflow-y: auto;
+      padding: 22px;
+      border: 1px solid var(--gold-main);
+      border-radius: 22px;
+      background: #14181f;
+      color: var(--text-main);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+    }
+    .install-guide-title {
+      padding: 0 36px;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .install-guide-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-gold);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .install-guide-intro {
+      margin: 8px 0 16px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .install-step {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      background: rgba(11, 13, 17, 0.65);
+    }
+    .install-step-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+    .install-step-number {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      color: #141109;
+    }
+    .safari-toolbar-demo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px;
+      border: 1px solid #44454a;
+      border-radius: 18px;
+      background: #24252a;
+      direction: ltr;
+    }
+    .safari-demo-back,
+    .safari-demo-share {
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: #35363c;
+      color: white;
+      font-size: 1.25rem;
+    }
+    .safari-demo-address {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 12px;
+      background: #35363c;
+      color: white;
+      font-size: 0.78rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .safari-demo-share {
+      outline: 2px solid var(--gold-main);
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+    }
+    .safari-demo-share svg { width: 20px; height: 20px; }
+    .safari-demo-more {
+      display: grid;
+      place-items: center;
+      flex: 0 0 30px;
+      color: #fff;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+    }
+    .ios-share-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      background: #27282e;
+      color: #fff;
+    }
+    .ios-home-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 9px;
+      color: white;
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .ios-share-row strong { flex: 1; font-size: 0.9rem; }
+    .ios-row-chevron { color: #a7a7ac; font-size: 1.3rem; }
+    .ios-add-demo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #27282e;
+      color: #fff;
+      direction: ltr;
+    }
+    .ios-add-demo span {
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--gold-gradient);
+      color: #141109;
+      font-weight: 800;
+    }
+    .install-guide-note {
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    .firebase-alert {
+      background: rgba(231, 76, 60, 0.15);
+      border: 1px solid #e74c3c;
+      color: #f5b7b1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="fbAlert" class="firebase-alert"></div>
+
+    <header class="hero">
+      <div class="badge">صدقة جارية عن روح المغفور له بإذن الله</div>
+      <h1 class="deceased-name">هاني فاروق الشماع</h1>
+      <p class="hero-sub">
+        اللهم اغفر له وارحمه، وعافه واعفُ عنه، وأكرم نزله ووسع مدخله، واجعل قبره روضة من رياض الجنة.
+      </p>
+      <div class="date-bar">
+        <span id="hijriDate">📅 جاري التحميل...</span>
+        <span>|</span>
+        <span id="gregorianDate">...</span>
+      </div>
+    </header>
+
+    <section class="prayer-reminder" aria-labelledby="prayerReminderTitle">
+      <div class="prayer-reminder-info">
+        <h2 id="prayerReminderTitle">تذكير بمواقيت الصلاة</h2>
+        <p id="prayerReminderStatus" role="status" aria-live="polite">فعّل التذكير ليصلك إشعار عند دخول وقت كل صلاة.</p>
+        <p id="prayerTimes" class="prayer-times"></p>
+      </div>
+      <button class="btn-gold" id="prayerReminderButton" type="button">تفعيل التذكير</button>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="statKhatmas">0</div>
+        <div class="stat-label">ختمات مكتملة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statCurrentJuz">0 / 30</div>
+        <div class="stat-label">أجزاء الختمة الحالية</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statDuas">0</div>
+        <div class="stat-label">دعوة للمتوفى</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statTasbih">0</div>
+        <div class="stat-label">إجمالي التسبيحات</div>
+      </div>
+    </section>
+
+    <section class="user-box">
+      <div class="user-input-group" id="visitorNameEntry">
+        <input type="text" id="visitorNameInput" placeholder="اكتب اسمك هنا لحجز الجزء المتاح..." />
+        <button class="btn-gold" onclick="saveVisitorName()">حفظ الاسم</button>
+      </div>
+      <div class="saved-name" id="visitorNameSaved" style="display:none;">
+        <div class="my-pill">الاسم المحفوظ: <strong id="visitorNameDisplay"></strong></div>
+        <button class="btn-outline" onclick="editVisitorName()">تعديل الاسم</button>
+      </div>
+      <div class="my-summary">
+        <div class="my-pill">قرأت في الختمة الحالية: <strong id="myReadCount">0</strong> جزء</div>
+        <div class="my-pill">محجوز لك: <strong id="myBookedCount">0</strong> جزء</div>
+        <div class="my-pill">تسبيحاتك: <strong id="myTasbihCount">0</strong></div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('quran', this)">📖 حجز أجزاء القرآن</button>
+      <button class="tab-btn" onclick="switchTab('duas', this)">🤲 أدعية للمتوفى</button>
+      <button class="tab-btn" onclick="switchTab('tasbih', this)">📿 السبحة الإلكترونية</button>
+    </nav>
+
+    <section id="tab-quran" class="section active">
+      <div class="khatma-header">
+        <div class="khatma-top">
+          <div>
+            <strong style="color: var(--gold-light); font-size: 1.1rem;">الختمة رقم <span id="khatmaNum">1</span></strong>
+            <span style="color: var(--text-muted); font-size: 0.9rem; margin-right: 10px;">
+              (الحجز بالترتيب: يُفتح كل جزء تلقائياً فور حجز الجزء الذي قبله)
+            </span>
+          </div>
+          <div style="color: var(--gold-light); font-weight: 700;" id="progressText">0% مكتمل</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="setFilter('all', this)">الكل (30)</button>
+        <button class="filter-pill" onclick="setFilter('available', this)">المتاح الآن</button>
+        <button class="filter-pill" onclick="setFilter('mine', this)">أجزائي</button>
+        <button class="filter-pill" onclick="setFilter('completed', this)">المكتمل</button>
+      </div>
+
+      <div class="juz-grid" id="juzGrid"></div>
+    </section>
+
+    <section id="tab-duas" class="section">
+      <h3 style="color:var(--gold-light); margin-bottom:12px;">أدعية للمتوفى</h3>
+      <div class="duas-grid" id="duasGrid"></div>
+      <div class="duas-grid" id="communityDuasGrid" aria-live="polite"></div>
+      <h3 id="otherCommunityDuasTitle" style="color:var(--gold-light); margin:24px 0 12px;" hidden>أدعية لأشخاص آخرين</h3>
+      <div class="duas-grid" id="otherCommunityDuasGrid" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-tasbih" class="section">
+      <div class="tasbih-wrapper">
+        <select class="dhikr-select" id="dhikrSelect">
+          <option value="سبحان الله">سبحان الله</option>
+          <option value="الحمد لله">الحمد لله</option>
+          <option value="لا إله إلا الله">لا إله إلا الله</option>
+          <option value="الله أكبر">الله أكبر</option>
+          <option value="أستغفر الله العظيم">أستغفر الله العظيم</option>
+          <option value="اللهم صلِّ وسلم على نبينا محمد">اللهم صلِّ وسلم على نبينا محمد</option>
+          <option value="اللهم اغفر لهاني فاروق الشماع وارحمه">اللهم اغفر لهاني فاروق الشماع وارحمه</option>
+        </select>
+
+        <div class="tasbih-circle" onclick="handleTasbih()">
+          <div class="tasbih-count" id="sessionTasbih">0</div>
+          <div style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">اضغط للتسبيح</div>
+        </div>
+
+        <button class="btn-outline" onclick="resetSessionTasbih()">تصفير العداد الحالي</button>
+      </div>
+    </section>
+
+    <footer>
+      نسألكم الدعاء بالرحمة والمغفرة للأستاذ <strong>هاني فاروق الشماع</strong> ولجميع أموات المسلمين.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="install-guide" id="installGuide" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle" aria-hidden="true">
+    <div class="install-guide-card">
+      <button class="install-guide-close" id="closeInstallGuide" type="button" aria-label="إغلاق">×</button>
+      <h2 class="install-guide-title" id="installGuideTitle">إضافة الموقع للشاشة الرئيسية</h2>
+      <p class="install-guide-intro">اتبع الصور بالترتيب في متصفح Safari:</p>
+
+      <div class="install-step">
+        <div class="install-step-title"><span class="install-step-number">١</span> اضغط مشاركة (أو ⋯ ثم مشاركة)</div>
+        <div class="safari-toolbar-demo" aria-hidden="true">
+          <span class="safari-demo-back">‹</span>
+          <div class="safari-demo-address">mahmoudelshamaa841-web.github.io</div>
+          <span class="safari-demo-share">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15V3m0 0L8 7m4-4 4 4M5 11v9h14v-9"/>
+            </svg>
+          </span>
+          <span class="safari-demo-more">•••</span>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-step-title"><span class="install-step-number">٢</span> اختر «إضافة إلى الشاشة الرئيسية»</div>
+        <div class="ios-share-row" aria-hidden="true">
+          <span class="ios-home-icon">＋</span>
+          <strong>إضافة إلى الشاشة الرئيسية</strong>
+          <span class="ios-row-chevron">‹</span>
+        </div>
+      </div>
+
+      <div class="install-step">
+        <div class="install-step-title"><span class="install-step-number">٣</span> اضغط «إضافة» بالأعلى</div>
+        <div class="ios-add-demo" aria-hidden="true">
+          <span>صدقة جارية</span>
+          <span>إضافة</span>
+        </div>
+      </div>
+
+      <p class="install-guide-note">لو الرابط مفتوح داخل WhatsApp، افتحه أولًا في Safari.</p>
+    </div>
+  </div>
+  <button class="install-app-button" id="installAppButton" type="button">⬇ تثبيت التطبيق</button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
+    import { deleteToken, getMessaging, getToken, isSupported, onMessage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot,
+      runTransaction, increment, collection, addDoc, serverTimestamp,
+      query, orderBy, limit
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD0G5AF_5sFIia6coc3HLKxv5wZh6gq9Fg",
+      authDomain: "hany-elshamaa.firebaseapp.com",
+      projectId: "hany-elshamaa",
+      storageBucket: "hany-elshamaa.firebasestorage.app",
+      messagingSenderId: "396870826349",
+      appId: "1:396870826349:web:8ff58d80c11a0958938264",
+      measurementId: "G-YWW2KWMRQH"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { if (location.protocol.startsWith("http")) getAnalytics(app); } catch {}
+
+    const firebaseVapidKey = "REPLACE_WITH_FIREBASE_WEB_PUSH_CERTIFICATE_KEY";
+    const auth = getAuth(app);
+    const functions = getFunctions(app);
+    let messaging = null;
+    let foregroundMessageListenerAttached = false;
+
+    async function getPrayerMessaging() {
+      if (!await isSupported()) {
+        throw new Error("هذا المتصفح لا يدعم إشعارات Firebase بالخلفية.");
+      }
+      if (!messaging) messaging = getMessaging(app);
+      return messaging;
+    }
+
+    async function ensureAnonymousUser() {
+      if (!auth.currentUser) await signInAnonymously(auth);
+    }
+
+    window.registerPrayerPush = async function (coordinates) {
+      if (firebaseVapidKey.startsWith("REPLACE_")) {
+        throw new Error("يلزم إعداد مفتاح Web Push من Firebase قبل تفعيل التذكير.");
+      }
+      const currentMessaging = await getPrayerMessaging();
+      await ensureAnonymousUser();
+      const serviceWorkerRegistration = await navigator.serviceWorker.register("./sw.js");
+      const registration = await navigator.serviceWorker.ready;
+      const token = await getToken(currentMessaging, {
+        vapidKey: firebaseVapidKey,
+        serviceWorkerRegistration
+      });
+      if (!token) throw new Error("لم يتم إنشاء معرّف إشعارات لهذا الجهاز.");
+
+      const registerReminder = httpsCallable(functions, "registerPrayerReminder");
+      const result = await registerReminder({
+        token,
+        latitude: coordinates.latitude,
+        longitude: coordinates.longitude,
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
+      });
+
+      if (!foregroundMessageListenerAttached) {
+        onMessage(currentMessaging, async (payload) => {
+          const title = payload.data?.title;
+          if (!title) return;
+          try {
+            await registration.showNotification(title, {
+              body: payload.data.body || "حافظ على صلاتك",
+              icon: "./icon.svg",
+              tag: payload.data.tag || "prayer-reminder",
+              renotify: false
+            });
+          } catch (error) {
+            console.error("تعذر عرض تذكير الصلاة:", error);
+          }
+        });
+        foregroundMessageListenerAttached = true;
+      }
+      return result.data;
+    };
+
+    window.unregisterPrayerPush = async function () {
+      await ensureAnonymousUser();
+      const unregisterReminder = httpsCallable(functions, "unregisterPrayerReminder");
+      await unregisterReminder();
+      try {
+        if (await isSupported()) await deleteToken(await getPrayerMessaging());
+      } catch (error) {
+        console.error("تعذر حذف معرّف إشعارات هذا الجهاز:", error);
+        return { warning: "تم إيقاف الإرسال، لكن تعذر حذف معرّف الإشعارات المحفوظ على الجهاز." };
+      }
+      return {};
+    };
+
+    const db = getFirestore(app);
+    const khatmaRef = doc(db, "khatma", "current");
+    const statsRef = doc(db, "stats", "global");
+    const logsCol = collection(db, "logs");
+    const communityDuasCol = collection(db, "communityDuas");
+    const communityDuasQuery = query(communityDuasCol, orderBy("createdAt", "desc"), limit(50));
+
+    const JUZ_NAMES = [
+      "الم", "سيقول", "تلك الرسل", "لن تنالوا", "والمحصنات",
+      "لا يحب الله", "وإذا سمعوا", "ولو أننا", "قال الملأ", "واعلموا",
+      "يعتذرون", "وما من دابة", "وما أبرئ", "ربما", "سبحان الذي",
+      "قال ألم", "اقترب للناس", "قد أفلح", "وقال الذين", "أمن خلق",
+      "اتل ما أوحي", "ومن يقنت", "وما لي", "فمن أظلم", "إليه يرد",
+      "حم", "قال فما خطبكم", "قد سمع الله", "تبارك الذي", "عمّ"
+    ];
+
+    const DUAS = [
+      "اللهم اغفر لعبدك <span class='dua-highlight'>هاني فاروق الشماع</span> وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله.",
+      "اللهم نقّه من الخطايا كما نقّيت الثوب الأبيض من الدنس، وأبدله داراً خيراً من داره، وأهلاً خيراً من أهله.",
+      "اللهم اجعل قبر <span class='dua-highlight'>هاني فاروق الشماع</span> روضة من رياض الجنة، ولا تجعله حفرة من حفر النار.",
+      "اللهم آنس وحدته، وآنسه في وحشته، وآنسه في غربته، وأنزل عليه نوراً من نورك يضيء له قبره.",
+      "اللهم عامله بما أنت أهله، ولا تعامله بما هو أهله، واجزه عن الإحسان إحساناً وعن الإساءة عفواً وغفراناً.",
+      "اللهم اجمعنا به في الفردوس الأعلى من الجنة، واربط على قلوب أهله وأحبابه بالصبر والسلوان."
+    ];
+
+    let visitorName = localStorage.getItem("hany_visitor_name") || "";
+    let myTasbihTotal = parseInt(localStorage.getItem("hany_my_tasbih") || "0", 10);
+    let sessionTasbih = 0;
+    let currentFilter = "all";
+    let bookingJuz = null;
+    let khatmaData = { khatmaNumber: 1, totalCompletedKhatmas: 0, juz: {} };
+
+    function loadDates() {
+      const now = new Date();
+      try {
+        document.getElementById("hijriDate").textContent = "📅 " + new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric"
+        }).format(now);
+      } catch {}
+      document.getElementById("gregorianDate").textContent = new Intl.DateTimeFormat("ar-EG", {
+        day: "numeric", month: "long", year: "numeric"
+      }).format(now) + " م";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function showFbError(err) {
+      const el = document.getElementById("fbAlert");
+      el.style.display = "block";
+      el.innerHTML = "⚠️ تأكد من تفعيل Firestore Rules ونشرها (Publish) في Firebase.";
+      console.error(err);
+    }
+
+    async function ensureDocsExist() {
+      try {
+        const kSnap = await getDoc(khatmaRef);
+        if (!kSnap.exists()) {
+          const initialJuz = {};
+          for (let i = 1; i <= 30; i++) {
+            initialJuz[i] = { status: "available", name: "", updatedAt: Date.now() };
+          }
+          await setDoc(khatmaRef, { khatmaNumber: 1, totalCompletedKhatmas: 0, juz: initialJuz });
+        }
+        const sSnap = await getDoc(statsRef);
+        if (!sSnap.exists()) {
+          await setDoc(statsRef, { totalTasbih: 0, totalDuas: 0 });
+        }
+      } catch (e) { showFbError(e); }
+    }
+
+    function startListeners() {
+      onSnapshot(khatmaRef, (snap) => {
+        if (snap.exists()) {
+          khatmaData = snap.data();
+          renderQuran();
+          updateUserCounts();
+        }
+      }, showFbError);
+
+      onSnapshot(statsRef, (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          document.getElementById("statTasbih").textContent = (d.totalTasbih || 0).toLocaleString("ar-EG");
+          document.getElementById("statDuas").textContent = (d.totalDuas || 0).toLocaleString("ar-EG");
+        }
+      }, showFbError);
+
+      onSnapshot(communityDuasQuery, (snap) => {
+        renderCommunityDuas(snap.docs.map((duaDoc) => duaDoc.data()));
+      }, showFbError);
+    }
+
+    window.saveVisitorName = function () {
+      const val = document.getElementById("visitorNameInput").value.trim();
+      if (!val) return showToast("من فضلك اكتب اسمك أولاً");
+      visitorName = val;
+      localStorage.setItem("hany_visitor_name", visitorName);
+      showToast("تم حفظ اسمك: " + visitorName);
+      updateNameUI();
+      renderQuran();
+      updateUserCounts();
+    };
+
+    window.editVisitorName = function () {
+      document.getElementById("visitorNameEntry").style.display = "flex";
+      document.getElementById("visitorNameSaved").style.display = "none";
+      document.getElementById("visitorNameInput").value = visitorName;
+      document.getElementById("visitorNameInput").focus();
+    };
+
+    function updateNameUI() {
+      const entry = document.getElementById("visitorNameEntry");
+      const saved = document.getElementById("visitorNameSaved");
+      const input = document.getElementById("visitorNameInput");
+
+      if (visitorName) {
+        input.value = visitorName;
+        entry.style.display = "none";
+        saved.style.display = "flex";
+        document.getElementById("visitorNameDisplay").textContent = visitorName;
+      } else {
+        entry.style.display = "flex";
+        saved.style.display = "none";
+      }
+    }
+
+    function updateUserCounts() {
+      let readCount = 0;
+      let bookedCount = 0;
+      const juzMap = khatmaData.juz || {};
+      for (let i = 1; i <= 30; i++) {
+        const j = juzMap[i];
+        if (j && visitorName && j.name === visitorName) {
+          if (j.status === "completed") readCount++;
+          if (j.status === "booked") bookedCount++;
+        }
+      }
+      document.getElementById("myReadCount").textContent = readCount;
+      document.getElementById("myBookedCount").textContent = bookedCount;
+      document.getElementById("myTasbihCount").textContent = myTasbihTotal;
+    }
+
+    function renderQuran() {
+      const grid = document.getElementById("juzGrid");
+      grid.innerHTML = "";
+      const juzMap = khatmaData.juz || {};
+      let completedCount = 0;
+
+      // تحديد أول جزء متاح بالترتيب
+      let firstAvailable = null;
+      for (let i = 1; i <= 30; i++) {
+        const item = juzMap[i] || { status: "available", name: "" };
+        if (item.status === "completed") completedCount++;
+        if (firstAvailable === null && item.status === "available") {
+          firstAvailable = i;
+        }
+      }
+
+      for (let i = 1; i <= 30; i++) {
+        const item = juzMap[i] || { status: "available", name: "" };
+        const isMine = visitorName && item.name === visitorName;
+        const isNextOpen = item.status === "available" && i === firstAvailable;
+        const isLocked = item.status === "available" && i !== firstAvailable;
+
+        if (currentFilter === "available" && !isNextOpen) continue;
+        if (currentFilter === "completed" && item.status !== "completed") continue;
+        if (currentFilter === "mine" && !isMine) continue;
+
+        const card = document.createElement("div");
+        let cardClass = "juz-card ";
+        if (isNextOpen) cardClass += "next-open";
+        else if (isLocked) cardClass += "locked";
+        else cardClass += item.status;
+        card.className = cardClass;
+
+        let statusLabel = "";
+        let statusClass = "";
+        if (isNextOpen) {
+          statusLabel = "متاح الآن ✨";
+          statusClass = "status-available";
+        } else if (isLocked) {
+          statusLabel = "مقفل 🔒";
+          statusClass = "status-locked";
+        } else if (item.status === "booked") {
+          statusLabel = "محجوز 🔒";
+          statusClass = "status-booked";
+        } else {
+          statusLabel = "تمت القراءة ✓";
+          statusClass = "status-completed";
+        }
+
+        let readerHtml = "";
+        if (item.name) readerHtml = `القارئ: <strong>${escapeHtml(item.name)}</strong>`;
+        else if (isNextOpen) readerHtml = `<span style="color:var(--gold-light)">دور هذا الجزء للحجز الآن</span>`;
+        else readerHtml = `<span style="color:var(--text-muted)">يُفتح بعد حجز الجزء ${i - 1}</span>`;
+
+        let actionsHtml = "";
+        if (isNextOpen) {
+          if (bookingJuz === i) {
+            actionsHtml = `<button class="btn-book btn-loading" disabled aria-busy="true">⏳ جاري الحجز...</button>`;
+          } else {
+            actionsHtml = `<button class="btn-book" onclick="bookJuz(${i})" ${bookingJuz !== null ? "disabled" : ""}>حجز الجزء الآن</button>`;
+          }
+        } else if (isLocked) {
+          actionsHtml = `<button class="btn-locked" disabled>🔒 مقفل</button>`;
+        } else if (item.status === "booked" && isMine) {
+          actionsHtml = `
+            <button class="btn-complete" onclick="completeJuz(${i})">تمت القراءة ✓</button>
+            <button class="btn-cancel" onclick="cancelJuz(${i})">إلغاء</button>
+          `;
+        } else if (item.status === "booked") {
+          actionsHtml = `<button class="btn-locked" disabled>🔒 محجوز</button>`;
+        } else {
+          actionsHtml = `<button class="btn-outline" style="width:100%; font-size:0.8rem; color:#7dcea0; border-color:rgba(46,204,113,0.4);" disabled>تقبل الله 🤲</button>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="juz-head">
+              <span class="juz-num">الجزء ${i}</span>
+              <span class="juz-status ${statusClass}">${statusLabel}</span>
+            </div>
+          </div>
+          <div class="juz-reader">${readerHtml}</div>
+          <div class="juz-actions">${actionsHtml}</div>
+        `;
+        grid.appendChild(card);
+      }
+
+      const pct = Math.round((completedCount / 30) * 100);
+      document.getElementById("khatmaNum").textContent = khatmaData.khatmaNumber || 1;
+      document.getElementById("statKhatmas").textContent = khatmaData.totalCompletedKhatmas || 0;
+      document.getElementById("statCurrentJuz").textContent = `${completedCount} / 30`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${pct}% مكتمل`;
+    }
+
+    // حجز ذري (Atomic Transaction) لمنع التداخل وضمان الترتيب
+    window.bookJuz = async function (num) {
+      if (!visitorName) {
+        document.getElementById("visitorNameInput").focus();
+        return showToast("من فضلك اكتب اسمك أولاً واضغط حفظ الاسم");
+      }
+      if (bookingJuz !== null) return;
+
+      bookingJuz = num;
+      renderQuran();
+
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(khatmaRef);
+          if (!snap.exists()) throw "NOT_FOUND";
+          const juzMap = snap.data().juz || {};
+
+          for (let k = 1; k < num; k++) {
+            if (!juzMap[k] || juzMap[k].status === "available") {
+              throw "SEQUENTIAL:" + k;
+            }
+          }
+          if (juzMap[num] && juzMap[num].status !== "available") {
+            throw "ALREADY_BOOKED";
+          }
+
+          transaction.update(khatmaRef, {
+            [`juz.${num}.status`]: "booked",
+            [`juz.${num}.name`]: visitorName,
+            [`juz.${num}.updatedAt`]: Date.now()
+          });
+        });
+
+        try {
+          await addDoc(logsCol, {
+            type: "book",
+            user: visitorName,
+            juz: num,
+            khatma: khatmaData.khatmaNumber || 1,
+            createdAt: serverTimestamp()
+          });
+        } catch (logError) {
+          console.warn("تم الحجز لكن تعذر تسجيل سجل الحجز:", logError);
+        }
+        showToast(`تم حجز الجزء ${num} باسمك واتقفل لك، تقبل الله`);
+      } catch (e) {
+        const msg = String(e);
+        if (msg === "ALREADY_BOOKED") {
+          showToast("عذراً! تم حجز هذا الجزء للتو من شخص آخر");
+        } else if (msg.startsWith("SEQUENTIAL:")) {
+          const missing = msg.split(":")[1];
+          showToast(`يجب حجز الجزء ${missing} أولاً بالترتيب`);
+        } else {
+          showFbError(e);
+        }
+      } finally {
+        bookingJuz = null;
+        renderQuran();
+      }
+    };
+
+    window.completeJuz = async function (num) {
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(khatmaRef);
+          const j = snap.data().juz?.[num];
+          if (!j || j.status !== "booked" || j.name !== visitorName) {
+            throw "UNAUTHORIZED";
+          }
+          transaction.update(khatmaRef, {
+            [`juz.${num}.status`]: "completed",
+            [`juz.${num}.updatedAt`]: Date.now()
+          });
+        });
+        await addDoc(logsCol, {
+          type: "complete",
+          user: visitorName,
+          juz: num,
+          khatma: khatmaData.khatmaNumber || 1,
+          createdAt: serverTimestamp()
+        });
+        showToast(`ما شاء الله! تم تسجيل إتمام الجزء ${num}`);
+      } catch (e) {
+        if (e === "UNAUTHORIZED") showToast("هذا الجزء غير محجوز باسمك");
+        else showFbError(e);
+      }
+    };
+
+    window.cancelJuz = async function (num) {
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(khatmaRef);
+          const j = snap.data().juz?.[num];
+          if (!j || j.status !== "booked" || j.name !== visitorName) {
+            throw "UNAUTHORIZED";
+          }
+          transaction.update(khatmaRef, {
+            [`juz.${num}.status`]: "available",
+            [`juz.${num}.name`]: "",
+            [`juz.${num}.updatedAt`]: Date.now()
+          });
+        });
+        showToast(`تم إلغاء حجز الجزء ${num}`);
+      } catch (e) { showFbError(e); }
+    };
+
+    function renderDuas() {
+      document.getElementById("duasGrid").innerHTML = DUAS.map(d => `
+        <div class="dua-card">
+          <div class="dua-text">${d}</div>
+          <button class="btn-gold" onclick="prayDua()">🤲 آمين — دعوت له</button>
+        </div>
+      `).join("");
+    }
+
+    function renderCommunityDuas(duas) {
+      const deceasedGrid = document.getElementById("communityDuasGrid");
+      const otherGrid = document.getElementById("otherCommunityDuasGrid");
+      const otherTitle = document.getElementById("otherCommunityDuasTitle");
+      deceasedGrid.replaceChildren();
+      otherGrid.replaceChildren();
+
+      const deceasedDuas = [];
+      const otherDuas = [];
+      for (const dua of duas) {
+        const personName = String(dua.personName || "شخص عزيز").trim().replace(/\s+/g, " ");
+        if (personName === "هاني فاروق الشماع") deceasedDuas.push(dua);
+        else otherDuas.push(dua);
+      }
+
+      otherTitle.hidden = otherDuas.length === 0;
+      renderCommunityDuaCards(deceasedGrid, deceasedDuas);
+      renderCommunityDuaCards(otherGrid, otherDuas);
+    }
+
+    function renderCommunityDuaCards(grid, duas) {
+      for (const dua of duas) {
+        const card = document.createElement("div");
+        card.className = "dua-card";
+
+        const text = document.createElement("div");
+        text.className = "dua-text";
+        text.dir = "auto";
+
+        const person = document.createElement("span");
+        person.className = "dua-highlight";
+        person.textContent = `دعاء لـ ${String(dua.personName || "شخص عزيز")}: `;
+
+        text.append(person, document.createTextNode(String(dua.text || "")));
+        const ameenButton = document.createElement("button");
+        ameenButton.className = "btn-gold";
+        ameenButton.textContent = "🤲 آمين — دعوت له";
+        ameenButton.addEventListener("click", () => window.prayDua());
+
+        card.appendChild(text);
+        card.appendChild(ameenButton);
+        grid.appendChild(card);
+      }
+    }
+
+    window.prayDua = async function () {
+      try {
+        await updateDoc(statsRef, { totalDuas: increment(1) });
+        showToast("تقبل الله دعاءك وجعله في ميزان حسناتك 🤲");
+      } catch { showToast("آمين يا رب العالمين 🤲"); }
+    };
+
+    window.handleTasbih = async function () {
+      sessionTasbih++;
+      myTasbihTotal++;
+      localStorage.setItem("hany_my_tasbih", myTasbihTotal);
+      document.getElementById("sessionTasbih").textContent = sessionTasbih;
+      updateUserCounts();
+      try { await updateDoc(statsRef, { totalTasbih: increment(1) }); } catch {}
+    };
+
+    window.resetSessionTasbih = function () {
+      sessionTasbih = 0;
+      document.getElementById("sessionTasbih").textContent = 0;
+    };
+
+    window.switchTab = function (tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+    };
+
+    window.setFilter = function (f, btn) {
+      currentFilter = f;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderQuran();
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    updateNameUI();
+    loadDates();
+    renderDuas();
+    renderQuran();
+    updateUserCounts();
+    ensureDocsExist().then(startListeners);
+    window.dispatchEvent(new Event("firebase-prayer-push-ready"));
+  </script>
+  <script>
+    let installPromptEvent = null;
+    const installButton = document.getElementById("installAppButton");
+    const installGuide = document.getElementById("installGuide");
+    const closeInstallGuideButton = document.getElementById("closeInstallGuide");
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone === true;
+
+    function showInstallGuide() {
+      installGuide.classList.add("show");
+      installGuide.setAttribute("aria-hidden", "false");
+      closeInstallGuideButton.focus();
+    }
+
+    function hideInstallGuide() {
+      installGuide.classList.remove("show");
+      installGuide.setAttribute("aria-hidden", "true");
+      installButton.focus();
+    }
+
+    if (isStandalone) {
+      installButton.hidden = true;
+    }
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPromptEvent = event;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installButton.hidden = true;
+      installPromptEvent = null;
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (installPromptEvent) {
+        installPromptEvent.prompt();
+        await installPromptEvent.userChoice;
+        installPromptEvent = null;
+        return;
+      }
+
+      if (isIos) {
+        showInstallGuide();
+      } else {
+        alert("التثبيت غير متاح في هذا المتصفح. افتح الموقع في Chrome واختر «تثبيت التطبيق» من القائمة.");
+      }
+    });
+
+    closeInstallGuideButton.addEventListener("click", hideInstallGuide);
+    installGuide.addEventListener("click", (event) => {
+      if (event.target === installGuide) hideInstallGuide();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && installGuide.classList.contains("show")) {
+        hideInstallGuide();
+      }
+    });
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch((error) => {
+        console.warn("تعذر تسجيل خدمة التثبيت:", error);
+      });
+    }
+
+    const prayerReminderButton = document.getElementById("prayerReminderButton");
+    const prayerReminderStatus = document.getElementById("prayerReminderStatus");
+    const prayerTimesElement = document.getElementById("prayerTimes");
+    const prayerReminderKey = "hany_prayer_reminders_enabled";
+    const prayerList = [
+      ["Fajr", "الفجر"],
+      ["Dhuhr", "الظهر"],
+      ["Asr", "العصر"],
+      ["Maghrib", "المغرب"],
+      ["Isha", "العشاء"]
+    ];
+
+    function setPrayerReminderStatus(message) {
+      prayerReminderStatus.textContent = message;
+    }
+
+    function getDevicePosition() {
+      return new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(
+          (position) => resolve({
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude
+          }),
+          (error) => {
+            const messages = {
+              1: "اسمح للموقع بالوصول إلى موقع جهازك لتحديد مواقيت الصلاة.",
+              2: "تعذر تحديد موقع الجهاز. تحقق من إعدادات الموقع وحاول مرة أخرى.",
+              3: "انتهت مهلة تحديد الموقع. حاول مرة أخرى."
+            };
+            reject(new Error(messages[error.code] || "تعذر تحديد موقع الجهاز."));
+          },
+          { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+        );
+      });
+    }
+
+    async function waitForFirebasePrayerPush() {
+      if (typeof window.registerPrayerPush === "function") return;
+      await new Promise((resolve, reject) => {
+        const timeout = window.setTimeout(
+          () => reject(new Error("تعذر تحميل خدمة إشعارات Firebase.")),
+          15000
+        );
+        window.addEventListener("firebase-prayer-push-ready", () => {
+          window.clearTimeout(timeout);
+          resolve();
+        }, { once: true });
+      });
+      if (typeof window.registerPrayerPush !== "function") {
+        throw new Error("خدمة إشعارات Firebase غير جاهزة.");
+      }
+    }
+
+    async function refreshPrayerReminder(coordinates) {
+      await waitForFirebasePrayerPush();
+      const reminder = await window.registerPrayerPush(coordinates);
+      if (!reminder.timings) {
+        throw new Error("لم تصل مواقيت الصلاة من خدمة Firebase.");
+      }
+      prayerTimesElement.textContent = prayerList.map(([key, name]) => {
+        const time = String(reminder.timings[key] || "").match(/^\s*\d{1,2}:\d{2}/);
+        if (!time) throw new Error(`تعذر قراءة موعد صلاة ${name}.`);
+        const [hour, minute] = time[0].trim().split(":").map(Number);
+        const formattedTime = new Intl.DateTimeFormat("ar-EG", {
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(new Date(2000, 0, 1, hour, minute));
+        return `${name}: ${formattedTime}`;
+      }).join("  •  ");
+
+      const nextPrayerAt = new Date(reminder.nextPrayerAt);
+      if (!Number.isFinite(nextPrayerAt.getTime())) {
+        throw new Error("لم تصل بيانات موعد الصلاة القادمة من خدمة Firebase.");
+      }
+      setPrayerReminderStatus(`التذكير مفعّل حتى بعد إغلاق الموقع — الصلاة القادمة: ${reminder.nextPrayerName} الساعة ${new Intl.DateTimeFormat("ar-EG", {
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(nextPrayerAt)}.`);
+    }
+
+    async function enablePrayerReminders() {
+      if (!window.isSecureContext || !("Notification" in window) || !("serviceWorker" in navigator)) {
+        setPrayerReminderStatus("التذكيرات تحتاج متصفحًا يدعم الإشعارات واتصالًا آمنًا (HTTPS).");
+        return;
+      }
+      if (!("geolocation" in navigator)) {
+        setPrayerReminderStatus("هذا المتصفح لا يدعم تحديد الموقع اللازم لحساب المواقيت.");
+        return;
+      }
+
+      prayerReminderButton.disabled = true;
+      try {
+        const permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+          setPrayerReminderStatus(permission === "denied"
+            ? "إذن الإشعارات مرفوض. غيّر الإذن من إعدادات المتصفح ثم أعد المحاولة."
+            : "لم يتم تفعيل إذن الإشعارات.");
+          return;
+        }
+
+        const coordinates = await getDevicePosition();
+        localStorage.setItem(prayerReminderKey, "true");
+        try {
+          await refreshPrayerReminder(coordinates);
+        } catch (error) {
+          localStorage.removeItem(prayerReminderKey);
+          throw error;
+        }
+        prayerReminderButton.textContent = "إيقاف التذكير";
+      } catch (error) {
+        setPrayerReminderStatus(error.message || "تعذر تفعيل تذكيرات الصلاة.");
+      } finally {
+        prayerReminderButton.disabled = false;
+      }
+    }
+
+    prayerReminderButton.addEventListener("click", async () => {
+      if (localStorage.getItem(prayerReminderKey) === "true") {
+        prayerReminderButton.disabled = true;
+        try {
+          await waitForFirebasePrayerPush();
+          const result = await window.unregisterPrayerPush();
+          localStorage.removeItem(prayerReminderKey);
+          prayerTimesElement.textContent = "";
+          setPrayerReminderStatus(result.warning || "تم إيقاف تذكيرات الصلاة.");
+          prayerReminderButton.textContent = "تفعيل التذكير";
+        } catch (error) {
+          setPrayerReminderStatus(`تعذر إيقاف التذكيرات: ${error.message}`);
+        } finally {
+          prayerReminderButton.disabled = false;
+        }
+        return;
+      }
+      await enablePrayerReminders();
+    });
+
+    if (localStorage.getItem(prayerReminderKey) === "true") {
+      prayerReminderButton.textContent = "إيقاف التذكير";
+      getDevicePosition()
+        .then(refreshPrayerReminder)
+        .catch((error) => setPrayerReminderStatus(error.message));
+    }
+  </script>
+</body>
+</html>
