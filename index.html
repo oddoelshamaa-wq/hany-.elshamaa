@@ -847,6 +847,7 @@
     try { if (location.protocol.startsWith("http")) getAnalytics(app); } catch {}
 
     const firebaseVapidKey = "REPLACE_WITH_FIREBASE_WEB_PUSH_CERTIFICATE_KEY";
+    window.firebasePrayerPushConfigured = !firebaseVapidKey.startsWith("REPLACE_");
     const auth = getAuth(app);
     const functions = getFunctions(app);
     let messaging = null;
@@ -1451,6 +1452,19 @@
       prayerReminderStatus.textContent = message;
     }
 
+    function updatePrayerPushSetupStatus() {
+      const configured = window.firebasePrayerPushConfigured === true;
+      prayerReminderButton.disabled = !configured;
+      if (!configured) {
+        setPrayerReminderStatus("التذكير بعد إغلاق الموقع غير مُعدّ بعد. يلزم إعداد Firebase أولًا.");
+      } else if (prayerReminderStatus.textContent.includes("غير مُعدّ بعد")) {
+        setPrayerReminderStatus("فعّل التذكير ليصلك إشعار عند دخول وقت كل صلاة.");
+      }
+    }
+
+    updatePrayerPushSetupStatus();
+    window.addEventListener("firebase-prayer-push-ready", updatePrayerPushSetupStatus, { once: true });
+
     function getDevicePosition() {
       return new Promise((resolve, reject) => {
         navigator.geolocation.getCurrentPosition(
@@ -1516,6 +1530,10 @@
     }
 
     async function enablePrayerReminders() {
+      if (window.firebasePrayerPushConfigured !== true) {
+        setPrayerReminderStatus("التذكير بعد إغلاق الموقع غير مُعدّ بعد. يلزم إعداد Firebase أولًا.");
+        return;
+      }
       if (!window.isSecureContext || !("Notification" in window) || !("serviceWorker" in navigator)) {
         setPrayerReminderStatus("التذكيرات تحتاج متصفحًا يدعم الإشعارات واتصالًا آمنًا (HTTPS).");
         return;
